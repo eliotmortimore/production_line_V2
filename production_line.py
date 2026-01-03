@@ -1,7 +1,7 @@
 import os, random, time, threading
 import sys
 import queue
-import variables
+import variables    
 from variables import materials, forming_queue, forming_prod
 from variables import cnc_queue, cnc_prod
 from variables import buffing_queue, buffing_prod
