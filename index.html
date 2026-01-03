@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Production Line Simulator</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>Production Line Simulator</h1>
+      </header>
+
+      <div class="stats-bar">
+        <div class="turn-counter">
+          Elapsed Time: <span id="elapsed-time">0s</span>
+        </div>
+        <div class="materials-info">
+          Materials supplied: <span id="materials-per-minute">30 /min</span>
+        </div>
+      </div>
+
+      <div class="stations-container">
+        <!-- Forming Station -->
+        <div class="station" id="forming-station">
+          <div class="station-header">Forming</div>
+          <div class="station-production">
+            <div class="production-label">Production Rate</div>
+            <div class="production-value" id="forming-production">0 /min</div>
+          </div>
+          <div class="station-queue">
+            <div class="queue-label">Queue</div>
+            <div class="queue-value" id="forming-queue">0</div>
+          </div>
+          <div class="station-range">
+            <div class="range-label">Base ± Variation</div>
+            <div class="range-value" id="forming-range">30 ± 3</div>
+          </div>
+        </div>
+
+        <!-- Status Indicator: Forming -> CNC -->
+        <div class="status-indicator" id="status-forming-cnc"></div>
+        <div class="station" id="cnc-station">
+          <div class="station-header">CNC</div>
+          <div class="station-production">
+            <div class="production-label">Production Rate</div>
+            <div class="production-value" id="cnc-production">0 /min</div>
+          </div>
+          <div class="station-queue">
+            <div class="queue-label">Queue</div>
+            <div class="queue-value" id="cnc-queue">0</div>
+          </div>
+          <div class="station-range">
+            <div class="range-label">Base ± Variation</div>
+            <div class="range-value" id="cnc-range">30 ± 3</div>
+          </div>
+        </div>
+
+        <!-- Status Indicator: CNC -> Buffing -->
+        <div class="status-indicator" id="status-cnc-buffing"></div>
+        <div class="station" id="buffing-station">
+          <div class="station-header">Buffing</div>
+          <div class="station-production">
+            <div class="production-label">Production Rate</div>
+            <div class="production-value" id="buffing-production">0 /min</div>
+          </div>
+          <div class="station-queue">
+            <div class="queue-label">Queue</div>
+            <div class="queue-value" id="buffing-queue">0</div>
+          </div>
+          <div class="station-range">
+            <div class="range-label">Base ± Variation</div>
+            <div class="range-value" id="buffing-range">29 ± 2</div>
+          </div>
+        </div>
+
+        <!-- Status Indicator: Buffing -> Completed -->
+        <div class="status-indicator" id="status-buffing-completed"></div>
+        <div class="station" id="completed-station">
+          <div class="station-header">Completed</div>
+          <div class="station-queue">
+            <div class="queue-label">Total</div>
+            <div class="queue-value" id="completed-count">0</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button id="start-btn" class="control-btn">Start (Enter/Space)</button>
+        <button id="stop-btn" class="control-btn stop-btn">Stop (Esc/S)</button>
+        <div class="running-indicator"></div>
+        <button id="show-btn" class="control-btn">Show (Shift+S)</button>
+        <button id="reset-btn" class="control-btn">Reset (RS)</button>
+        <button id="settings-btn" class="control-btn">Settings (ST)</button>
+      </div>
+
+      <!-- Settings Modal -->
+      <div id="settings-modal" class="modal">
+        <div class="modal-content">
+          <span class="close">×</span>
+          <h2>Settings</h2>
+          <div class="settings-section">
+            <h3>Materials per Minute</h3>
+            <div class="setting-row">
+              <label for="materials-input">Materials:</label>
+              <input type="number" id="materials-input" min="1" value="30" />
+              <button id="save-materials">Save</button>
+            </div>
+          </div>
+
+          <div class="settings-section">
+            <h3>Station Settings (units/min)</h3>
+            <div class="setting-row">
+              <label for="forming-base">Forming Base:</label>
+              <input type="number" id="forming-base" min="1" value="30" />
+              <label for="forming-variation">± Variation:</label>
+              <input type="number" id="forming-variation" min="0" value="3" />
+              <button id="save-forming">Save</button>
+            </div>
+
+            <div class="setting-row">
+              <label for="cnc-base">CNC Base:</label>
+              <input type="number" id="cnc-base" min="1" value="30" />
+              <label for="cnc-variation">± Variation:</label>
+              <input type="number" id="cnc-variation" min="0" value="3" />
+              <button id="save-cnc">Save</button>
+            </div>
+
+            <div class="setting-row">
+              <label for="buffing-base">Buffing Base:</label>
+              <input type="number" id="buffing-base" min="1" value="29" />
+              <label for="buffing-variation">± Variation:</label>
+              <input type="number" id="buffing-variation" min="0" value="2" />
+              <button id="save-buffing">Save</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
