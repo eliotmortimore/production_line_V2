@@ -125,6 +125,18 @@ function advance(deltaTimeMinutes) {
   updateStatusIndicators();
 }
 
+function createFlowDots(container) {
+  // Clear existing dots
+  container.innerHTML = "";
+
+  // Create 5 dots for smooth animation
+  for (let i = 0; i < 5; i++) {
+    const dot = document.createElement("div");
+    dot.className = "flow-dot";
+    container.appendChild(dot);
+  }
+}
+
 function updateStatusIndicators() {
   const statusFormingCnc = document.getElementById("status-forming-cnc");
   const statusCncBuffing = document.getElementById("status-cnc-buffing");
@@ -147,7 +159,13 @@ function updateStatusIndicators() {
     }
   }
   if (statusFormingCnc) {
-    statusFormingCnc.className = `status-indicator ${cncStatus}`;
+    const flowDots = statusFormingCnc.querySelector(".flow-dots");
+    if (!flowDots.querySelector(".flow-dot")) {
+      createFlowDots(flowDots);
+    }
+    statusFormingCnc.className = `status-indicator ${cncStatus}${
+      state.is_running && state.forming_rate > 0 ? " flowing" : ""
+    }`;
   }
 
   // CNC -> Buffing: Check Buffing queue against Buffing production rate
@@ -165,12 +183,24 @@ function updateStatusIndicators() {
     }
   }
   if (statusCncBuffing) {
-    statusCncBuffing.className = `status-indicator ${buffingStatus}`;
+    const flowDots = statusCncBuffing.querySelector(".flow-dots");
+    if (!flowDots.querySelector(".flow-dot")) {
+      createFlowDots(flowDots);
+    }
+    statusCncBuffing.className = `status-indicator ${buffingStatus}${
+      state.is_running && state.cnc_rate > 0 ? " flowing" : ""
+    }`;
   }
 
   // Buffing -> Completed: Always green (no queue concept for completed)
   if (statusBuffingCompleted) {
-    statusBuffingCompleted.className = "status-indicator status-green";
+    const flowDots = statusBuffingCompleted.querySelector(".flow-dots");
+    if (!flowDots.querySelector(".flow-dot")) {
+      createFlowDots(flowDots);
+    }
+    statusBuffingCompleted.className = `status-indicator status-green${
+      state.is_running && state.buffing_rate > 0 ? " flowing" : ""
+    }`;
   }
 }
 
@@ -419,6 +449,26 @@ function saveBuffingSettings() {
 
 // Event Listeners
 document.addEventListener("DOMContentLoaded", () => {
+  // Initialize flow dots
+  const statusFormingCnc = document.getElementById("status-forming-cnc");
+  const statusCncBuffing = document.getElementById("status-cnc-buffing");
+  const statusBuffingCompleted = document.getElementById(
+    "status-buffing-completed"
+  );
+
+  if (statusFormingCnc) {
+    const flowDots = statusFormingCnc.querySelector(".flow-dots");
+    if (flowDots) createFlowDots(flowDots);
+  }
+  if (statusCncBuffing) {
+    const flowDots = statusCncBuffing.querySelector(".flow-dots");
+    if (flowDots) createFlowDots(flowDots);
+  }
+  if (statusBuffingCompleted) {
+    const flowDots = statusBuffingCompleted.querySelector(".flow-dots");
+    if (flowDots) createFlowDots(flowDots);
+  }
+
   // Initialize display
   updateDisplay();
   updateStatusIndicators();

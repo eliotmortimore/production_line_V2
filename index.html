@@ -40,7 +40,9 @@
         </div>
 
         <!-- Status Indicator: Forming -> CNC -->
-        <div class="status-indicator" id="status-forming-cnc"></div>
+        <div class="status-indicator" id="status-forming-cnc">
+          <div class="flow-dots"></div>
+        </div>
         <div class="station" id="cnc-station">
           <div class="station-header">CNC</div>
           <div class="station-production">
@@ -58,7 +60,9 @@
         </div>
 
         <!-- Status Indicator: CNC -> Buffing -->
-        <div class="status-indicator" id="status-cnc-buffing"></div>
+        <div class="status-indicator" id="status-cnc-buffing">
+          <div class="flow-dots"></div>
+        </div>
         <div class="station" id="buffing-station">
           <div class="station-header">Buffing</div>
           <div class="station-production">
@@ -76,7 +80,9 @@
         </div>
 
         <!-- Status Indicator: Buffing -> Completed -->
-        <div class="status-indicator" id="status-buffing-completed"></div>
+        <div class="status-indicator" id="status-buffing-completed">
+          <div class="flow-dots"></div>
+        </div>
         <div class="station" id="completed-station">
           <div class="station-header">Completed</div>
           <div class="station-queue">
@@ -87,12 +93,11 @@
       </div>
 
       <div class="controls">
-        <button id="start-btn" class="control-btn">Start (Enter/Space)</button>
-        <button id="stop-btn" class="control-btn stop-btn">Stop (Esc/S)</button>
-        <div class="running-indicator"></div>
-        <button id="show-btn" class="control-btn">Show (Shift+S)</button>
-        <button id="reset-btn" class="control-btn">Reset (RS)</button>
-        <button id="settings-btn" class="control-btn">Settings (ST)</button>
+        <button id="start-btn" class="control-btn">Start</button>
+        <button id="stop-btn" class="control-btn stop-btn">Stop</button>
+        <button id="show-btn" class="control-btn">Show</button>
+        <button id="reset-btn" class="control-btn">Reset</button>
+        <button id="settings-btn" class="control-btn">Settings</button>
       </div>
 
       <!-- Settings Modal -->
